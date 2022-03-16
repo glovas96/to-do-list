@@ -5,12 +5,12 @@ import reactRefresh from "@vitejs/plugin-react-refresh";
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [reactRefresh()],
-  base: "/to-do-list/",
+  base: command === "build" ? "/to-do-list/" : "/",
   resolve: {
     alias: {
       "@": path.resolve(projectRoot, "src"),
     },
   },
-});
+}));
